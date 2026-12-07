@@ -1,0 +1,35 @@
+/* macglass: preto, cantos retos, compacto, fonte pixel */
+* { font-family: "Departure Mono", "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 11px; }
+#Popup { background: #121212; border: 1px solid #2f2f2f; border-left: 3px solid #8ec07c; }
+#Popup[state="now"] { border-left-color: #fabd2f; }
+#Popup QLabel { color: #dfdfdf; background: transparent; }
+#Popup #title { font-size: 22px; color: #dfdfdf; }
+#Popup #countdown { color: #8ec07c; }
+#Popup[state="now"] #countdown { color: #fabd2f; }
+#Popup #meta { color: #9b9b9b; }
+#Popup QPushButton { background: #262626; color: #dfdfdf; border: 0; border-radius: 0; padding: 5px 10px; }
+#Popup QPushButton:hover { background: #333333; }
+#Popup QPushButton#join { background: #8ec07c; color: #0a0a0a; }
+#Popup QPushButton#join:hover { background: #a5d293; }
+#Popup QPushButton#close { background: transparent; color: #9b9b9b; padding: 5px 6px; }
+#Popup QPushButton#close:hover { color: #fb4934; }
+QDialog, QWidget#Settings { background: #121212; color: #dfdfdf; }
+QTabWidget::pane { border: 1px solid #2f2f2f; }
+QTabBar::tab { background: #1a1a1a; color: #9b9b9b; padding: 5px 10px; border: 0; }
+QTabBar::tab:selected { background: #262626; color: #dfdfdf; }
+QLineEdit, QPlainTextEdit, QSpinBox, QComboBox, QListWidget { background: #0a0a0a; color: #dfdfdf; border: 1px solid #2f2f2f; border-radius: 0; padding: 3px; selection-background-color: #2a2a2a; }
+QPushButton { background: #262626; color: #dfdfdf; border: 0; border-radius: 0; padding: 5px 10px; }
+QPushButton:hover { background: #333333; }
+QPushButton:default { background: #8ec07c; color: #0a0a0a; }
+QCheckBox, QRadioButton, QLabel, QGroupBox { color: #dfdfdf; background: transparent; }
+QLabel#hint { color: #9b9b9b; }
+QLabel#ok { color: #8ec07c; }
+QLabel#err { color: #fb4934; }
+QMenu { background: #121212; color: #dfdfdf; border: 1px solid #2f2f2f; }
+QMenu::item:selected { background: #262626; }
+QMenu::item:disabled { color: #9b9b9b; }
+QCheckBox::indicator, QRadioButton::indicator { width: 10px; height: 10px; border: 1px solid #9b9b9b; background: #0a0a0a; }
+QCheckBox::indicator:checked, QRadioButton::indicator:checked { background: #8ec07c; border-color: #8ec07c; }
+QListWidget::indicator { width: 10px; height: 10px; border: 1px solid #9b9b9b; background: #0a0a0a; }
+QListWidget::indicator:checked { background: #8ec07c; border-color: #8ec07c; }
+QWidget:disabled, QLabel:disabled, QLineEdit:disabled, QPlainTextEdit:disabled, QPushButton:disabled { color: #5a5a5a; }

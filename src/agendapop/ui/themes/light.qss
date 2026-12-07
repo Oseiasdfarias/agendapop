@@ -1,0 +1,15 @@
+* { font-family: "Inter", "Noto Sans", "DejaVu Sans", sans-serif; font-size: 12px; }
+#Popup { background: #ffffff; border: 1px solid #d0d0d0; border-left: 3px solid #1a73e8; border-radius: 0; }
+#Popup[state="now"] { border-left-color: #e37400; }
+#Popup QLabel { color: #202124; background: transparent; }
+#Popup #title { font-size: 16px; font-weight: 600; }
+#Popup #countdown { color: #1a73e8; }
+#Popup[state="now"] #countdown { color: #e37400; }
+#Popup #meta { color: #5f6368; }
+#Popup QPushButton { background: #f1f3f4; color: #202124; border: 0; padding: 6px 12px; }
+#Popup QPushButton:hover { background: #e2e5e7; }
+#Popup QPushButton#join { background: #1a73e8; color: #ffffff; }
+#Popup QPushButton#close { background: transparent; color: #5f6368; padding: 6px 6px; }
+QLabel#hint { color: #5f6368; }
+QLabel#ok { color: #188038; }
+QLabel#err { color: #d93025; }
