@@ -6,7 +6,7 @@ import sys
 import threading
 from pathlib import Path
 
-from PySide6.QtCore import QObject, Qt, Signal
+from PySide6.QtCore import QDir, QObject, Qt, Signal
 from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog,
                                QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem,
                                QPlainTextEdit, QPushButton, QRadioButton, QSpinBox, QTabWidget, QVBoxLayout,
@@ -52,6 +52,25 @@ def run_in_thread(fn, callback) -> None:
     run_in_thread._keep.add(bridge)
     bridge.done.connect(lambda *_: run_in_thread._keep.discard(bridge))
     threading.Thread(target=work, daemon=True).start()
+
+
+def secret_start_dir(current: str) -> Path:
+    """Pasta inicial do seletor do JSON: a do valor atual, a de config (se tiver .json) ou Downloads."""
+    if current and Path(current).expanduser().parent.is_dir():
+        return Path(current).expanduser().parent
+    from .. import paths
+
+    cfg = paths.config_dir()
+    if any(cfg.glob("*.json")):
+        return cfg
+    return Path.home() / "Downloads"
+
+
+def default_secret_path() -> str:
+    from .. import paths
+
+    f = paths.config_dir() / "client_secret.json"
+    return str(f) if f.is_file() else ""
 
 
 def _exec_path() -> str:
@@ -108,7 +127,7 @@ class SettingsDialog(QDialog):
         g = QVBoxLayout(self.google_box)
         g.setContentsMargins(18, 4, 0, 4)
         row = QHBoxLayout()
-        self.secret_path = QLineEdit(self.config.client_secret_path)
+        self.secret_path = QLineEdit(self.config.client_secret_path or default_secret_path())
         self.secret_path.setPlaceholderText("client_secret_….json")
         row.addWidget(self.secret_path)
         row.addWidget(QPushButton("Escolher…", clicked=self._pick_secret))
@@ -143,7 +162,12 @@ class SettingsDialog(QDialog):
         self.ical_box.setEnabled(not google)
 
     def _pick_secret(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, "Credencial OAuth", str(Path.home() / "Downloads"), "JSON (*.json)")
+        dlg = QFileDialog(self, "Credencial OAuth", str(secret_start_dir(self.secret_path.text().strip())),
+                          "JSON (*.json)")
+        dlg.setFileMode(QFileDialog.ExistingFile)
+        dlg.setOption(QFileDialog.DontUseNativeDialog, True)
+        dlg.setFilter(dlg.filter() | QDir.Hidden)  # mostra ~/.config e outras pastas ocultas
+        path = dlg.selectedFiles()[0] if dlg.exec() else ""
         if path:
             self.secret_path.setText(path)
 
