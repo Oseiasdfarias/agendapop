@@ -23,7 +23,9 @@ from .ui.icons import app_icon
 from .ui.popup import PopupManager
 from .ui.settings import SettingsDialog
 from .ui.theme import stylesheet
+from .ui.toast import Toast
 from .ui.tray import Tray
+from .text import sync_summary
 
 log = logging.getLogger(__name__)
 TICK_MS = 15_000
@@ -67,6 +69,8 @@ class AgendaApp(QObject):
         self.paused_until: datetime | None = None
         self.settings: SettingsDialog | None = None
         self._syncing = False
+        self._announce = False
+        self._toast = None
         self._next_sync = now_utc()
         self._last_tick = now_utc()
         self._last_prune = now_utc() - timedelta(days=1)
@@ -107,7 +111,11 @@ class AgendaApp(QObject):
     def _on_saved(self, config: Config) -> None:
         self.config = config
         self._apply_config()
-        self.request_sync()
+        self._announce = True  # mostra o resultado da próxima sincronização
+        if self._syncing:
+            self._next_sync = now_utc()  # sincroniza de novo com a config nova logo em seguida
+        else:
+            self.request_sync()
 
     # --- ações -------------------------------------------------------------------
     def open_url(self, url: str) -> None:
@@ -214,6 +222,11 @@ class AgendaApp(QObject):
         wait = RETRY_AFTER_ERROR if self.sync_service.last_error else timedelta(minutes=self.config.sync_min)
         self._next_sync = now_utc() + wait
         self._update_tray()
+        if self._announce:
+            self._announce = False
+            ok, title, detail = sync_summary(events, self.sync_service.last_error, now_utc())
+            self._toast = Toast(title, detail, ok, self.config.corner)
+            self._toast.show()
         self.tick()
 
     def _update_tray(self) -> None:

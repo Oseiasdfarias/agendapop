@@ -33,3 +33,9 @@ QCheckBox::indicator:checked, QRadioButton::indicator:checked { background: #8ec
 QListWidget::indicator { width: 10px; height: 10px; border: 1px solid #9b9b9b; background: #0a0a0a; }
 QListWidget::indicator:checked { background: #8ec07c; border-color: #8ec07c; }
 QWidget:disabled, QLabel:disabled, QLineEdit:disabled, QPlainTextEdit:disabled, QPushButton:disabled { color: #5a5a5a; }
+#Toast { background: #121212; border: 1px solid #2f2f2f; border-left: 3px solid #8ec07c; }
+#Toast[state="err"] { border-left-color: #fb4934; }
+#Toast QLabel { background: transparent; color: #dfdfdf; }
+#Toast #toastTitle { color: #8ec07c; }
+#Toast[state="err"] #toastTitle { color: #fb4934; }
+#Toast #toastHint { color: #5a5a5a; }

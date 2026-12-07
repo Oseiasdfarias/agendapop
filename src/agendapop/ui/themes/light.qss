@@ -13,3 +13,9 @@
 QLabel#hint { color: #5f6368; }
 QLabel#ok { color: #188038; }
 QLabel#err { color: #d93025; }
+#Toast { background: #ffffff; border: 1px solid #d0d0d0; border-left: 3px solid #188038; }
+#Toast[state="err"] { border-left-color: #d93025; }
+#Toast QLabel { background: transparent; color: #202124; }
+#Toast #toastTitle { color: #188038; font-weight: 600; }
+#Toast[state="err"] #toastTitle { color: #d93025; }
+#Toast #toastHint { color: #9aa0a6; }

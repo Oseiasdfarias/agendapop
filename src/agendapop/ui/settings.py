@@ -89,7 +89,7 @@ class SettingsDialog(QDialog):
         self.setMinimumWidth(520)
         self.config = Config(**vars(config))
 
-        tabs = QTabWidget()
+        tabs = self.tabs = QTabWidget()
         tabs.addTab(self._tab_account(), "Conta")
         tabs.addTab(self._tab_calendars(), "Agendas")
         tabs.addTab(self._tab_alerts(), "Avisos")
@@ -337,6 +337,14 @@ class SettingsDialog(QDialog):
 
     # --- salvar ---------------------------------------------------------------
     def _save(self) -> None:
+        if self.rb_google.isChecked() and not self._google().is_authorized():
+            self.tabs.setCurrentIndex(0)
+            self._set_error(self.status, "Conecte a conta Google antes de salvar (botão acima).")
+            return
+        if self.rb_ical.isChecked() and not self.ical_urls.toPlainText().strip():
+            self.tabs.setCurrentIndex(0)
+            self._set_error(self.status, "Cole pelo menos uma URL iCal antes de salvar.")
+            return
         c = self.config
         c.source = "google" if self.rb_google.isChecked() else "ical"
         c.client_secret_path = self.secret_path.text().strip()

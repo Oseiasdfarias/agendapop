@@ -16,3 +16,18 @@ def countdown_text(start: datetime, now: datetime) -> str:
         return f"em {int(secs)} s"
     late = int(-secs // 60)
     return "começando agora" if late < 1 else f"começou há {late} min"
+
+
+def sync_summary(events, error: str | None, now: datetime) -> tuple[bool, str, str]:
+    """Texto do aviso que confirma (ou não) a conexão depois de salvar as configurações."""
+    if error:
+        return False, "✗ Não foi possível sincronizar", error.split(": ", 1)[-1]
+    upcoming = sorted((e for e in events if e.end > now and not e.declined), key=lambda e: e.start)
+    if not upcoming:
+        return True, "✓ Agenda conectada", "Nenhum evento nas próximas 36 h"
+    from .timeutil import local_tz
+
+    nxt = next((e for e in upcoming if e.start > now), upcoming[0])
+    when = nxt.start.astimezone(local_tz()).strftime("%d/%m %H:%M")
+    n = len(upcoming)
+    return True, "✓ Agenda conectada", f"{n} evento{'s' if n != 1 else ''} nas próximas 36 h · próximo: {when} {nxt.title}"
