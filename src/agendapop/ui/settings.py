@@ -195,16 +195,19 @@ class SettingsDialog(QDialog):
         if not path or not Path(path).is_file():
             self._set_error(self.status, "Escolha primeiro o arquivo JSON da credencial.")
             return
-        self.btn_connect.setEnabled(False)
-        self.status.setText("Abrindo o navegador… conclua o login lá.")
+        self.btn_connect.setText("Conectar de novo")
+        self.status.setObjectName("hint")
+        self.status.setText("Abrindo o navegador… conclua o login lá. Se o Google bloquear, corrija e clique de novo.")
+        self.status.style().unpolish(self.status)
+        self.status.style().polish(self.status)
 
         def done(_res, err):
-            self.btn_connect.setEnabled(True)
-            if err:
-                self._set_error(self.status, f"Falhou: {err}")
-            else:
+            if self._google().is_authorized():  # vale também se uma tentativa anterior concluiu
                 self._refresh_status()
+                self.btn_connect.setText("Conectar conta Google")
                 self._load_calendars()
+            elif err:
+                self._set_error(self.status, f"Falhou: {err}")
 
         run_in_thread(self._google().authorize, done)
 
