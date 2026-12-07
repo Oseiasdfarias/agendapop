@@ -1,0 +1,3 @@
+/* ajustes do agendapop sobre o minimal.css */
+.hm-cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.hm-frame img { image-rendering: pixelated; }

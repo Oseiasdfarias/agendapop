@@ -1,0 +1,92 @@
+site_name: agendapop
+site_description: Google Calendar reminders you can't miss, with a one-click Join button for online meetings and webinars.
+site_url: https://oseiasdfarias.github.io/agendapop/
+repo_url: https://github.com/Oseiasdfarias/agendapop
+repo_name: agendapop
+edit_uri: ""
+docs_dir: docs
+site_dir: build
+plugins:
+  - search:
+      lang: [en, pt]
+  - i18n:
+      docs_structure: suffix  # page.md em inglês, page.pt-BR.md em português
+      fallback_to_default: true
+      reconfigure_material: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: pt-BR
+          name: Português (Brasil)
+          build: true
+          site_description: Avisos da Google Agenda que não passam despercebidos, com botão Entrar para reuniões e webinars online.
+          nav_translations:
+            Overview: Visão geral
+            Get started: Primeiros passos
+            Connect Google Calendar: Conectar a Google Agenda
+            Using agendapop: Como usar
+            How it works: Como funciona
+            FAQ and troubleshooting: Perguntas e problemas
+hooks:
+  - hooks/assets.py
+  - hooks/icons.py
+extra_css:
+  - stylesheets/minimal.css
+  - stylesheets/agendapop.css
+
+theme:
+  name: material
+  logo: assets/img/mark.svg
+  favicon: assets/img/mark.svg
+  font:
+    text: Inter
+    code: Geist Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Dark mode }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: Light mode }
+  features:
+    - navigation.tabs
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+
+nav:
+  - Overview: index.md
+  - Get started: get-started.md
+  - Connect Google Calendar: connect-google.md
+  - Using agendapop: usage.md
+  - How it works: how-it-works.md
+  - FAQ and troubleshooting: faq.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - { name: mermaid, class: mermaid, format: !!python/name:pymdownx.superfences.fence_code_format }
+  - pymdownx.tabbed: { alternate_style: true }
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Oseiasdfarias/agendapop

@@ -40,7 +40,7 @@
   • <a href="#próximos-passos">Próximos passos</a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <b>Português</b></p>
+<p align="center"><a href="README.md">English</a> · <b>Português</b> · 📖 <a href="https://oseiasdfarias.github.io/agendapop/pt-BR/"><b>Documentação</b></a></p>
 
 > **Status:** alfa, em uso diário pelo autor no Linux (i3/X11). Windows e macOS estão nos planos: a interface é Qt, então o código já roda lá, mas falta o início automático e os testes nesses sistemas.
 
