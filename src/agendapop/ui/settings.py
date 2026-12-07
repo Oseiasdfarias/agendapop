@@ -6,10 +6,12 @@ import sys
 import threading
 from pathlib import Path
 
-from PySide6.QtCore import QDir, QObject, Qt, Signal
+from PySide6.QtCore import QDir, QObject, Qt, QUrl, Signal
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog,
                                QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem,
-                               QPlainTextEdit, QPushButton, QRadioButton, QSpinBox, QTabWidget, QVBoxLayout,
+                               QPlainTextEdit, QPushButton, QRadioButton, QSpinBox, QTabWidget, QTreeWidget,
+                               QTreeWidgetItem, QVBoxLayout,
                                QWidget)
 
 from .. import autostart
@@ -80,17 +82,19 @@ def _exec_path() -> str:
 
 class SettingsDialog(QDialog):
     saved = Signal(object)  # Config
+    sync_requested = Signal()
 
     def __init__(self, config: Config):
         super().__init__()
         self.setObjectName("Settings")
         self.setWindowTitle("agendapop — configurações")
         self.setWindowIcon(app_icon())
-        self.setMinimumWidth(520)
+        self.setMinimumWidth(660)
         self.config = Config(**vars(config))
 
         tabs = self.tabs = QTabWidget()
         tabs.addTab(self._tab_account(), "Conta")
+        tabs.addTab(self._tab_upcoming(), "Próximos")
         tabs.addTab(self._tab_calendars(), "Agendas")
         tabs.addTab(self._tab_alerts(), "Avisos")
         tabs.addTab(self._tab_look(), "Aparência")
@@ -214,6 +218,51 @@ class SettingsDialog(QDialog):
     def _disconnect(self) -> None:
         self._google().disconnect()
         self._refresh_status()
+
+    # --- Próximos --------------------------------------------------------------
+    def _tab_upcoming(self) -> QWidget:
+        w = QWidget()
+        lay = QVBoxLayout(w)
+        self.upcoming = QTreeWidget()
+        self.upcoming.setHeaderLabels(["Quando", "Evento", "Link"])
+        self.upcoming.setRootIsDecorated(False)
+        self.upcoming.setColumnWidth(0, 130)
+        self.upcoming.setColumnWidth(1, 310)
+        self.upcoming.itemDoubleClicked.connect(self._open_row)
+        lay.addWidget(self.upcoming)
+        row = QHBoxLayout()
+        self.upcoming_status = QLabel(objectName="hint")
+        row.addWidget(self.upcoming_status, 1)
+        row.addWidget(QPushButton("Sincronizar agora", clicked=self._ask_sync))
+        lay.addLayout(row)
+        lay.addWidget(hint("Próximos 7 dias das agendas marcadas. Duplo clique abre o link. "
+                           "Sem link? Cole o endereço da transmissão na descrição do evento."))
+        return w
+
+    def _ask_sync(self) -> None:
+        self.upcoming_status.setText("Sincronizando…")
+        self.sync_requested.emit()
+
+    def set_events(self, events, error: str | None = None) -> None:
+        from datetime import datetime, timezone
+
+        from ..text import upcoming_rows
+
+        self.upcoming.clear()
+        rows = upcoming_rows(events, datetime.now(timezone.utc))
+        for when, title, label, url in rows:
+            it = QTreeWidgetItem([when, title, label])
+            it.setToolTip(1, title)
+            it.setToolTip(2, url or "")
+            it.setData(0, Qt.UserRole, url)
+            self.upcoming.addTopLevelItem(it)
+        msg = f"{len(rows)} evento{'s' if len(rows) != 1 else ''}"
+        self.upcoming_status.setText(f"{msg} · última sincronização falhou: {error}" if error else msg)
+
+    def _open_row(self, item, _col) -> None:
+        url = item.data(0, Qt.UserRole)
+        if url:
+            QDesktopServices.openUrl(QUrl(url))
 
     # --- Agendas ------------------------------------------------------------
     def _tab_calendars(self) -> QWidget:

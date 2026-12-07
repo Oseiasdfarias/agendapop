@@ -48,7 +48,7 @@ class Tray:
         upcoming = [e for e in events if e.end > now and not e.declined][:MAX_ITEMS]
         m = self.menu
         m.clear()
-        head = m.addAction("Próximos eventos" if upcoming else "Nenhum evento nas próximas 36 h")
+        head = m.addAction("Próximos eventos" if upcoming else "Nenhum evento nos próximos 7 dias")
         head.setEnabled(False)
         for e in upcoming:
             act = QAction(_label(e), m)

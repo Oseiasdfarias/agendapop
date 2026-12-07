@@ -39,3 +39,7 @@ QWidget:disabled, QLabel:disabled, QLineEdit:disabled, QPlainTextEdit:disabled, 
 #Toast #toastTitle { color: #8ec07c; }
 #Toast[state="err"] #toastTitle { color: #fb4934; }
 #Toast #toastHint { color: #5a5a5a; }
+QTreeWidget { background: #0a0a0a; color: #dfdfdf; border: 1px solid #2f2f2f; alternate-background-color: #121212; }
+QTreeWidget::item { padding: 3px 0; }
+QTreeWidget::item:selected { background: #2a2a2a; color: #dfdfdf; }
+QHeaderView::section { background: #1a1a1a; color: #9b9b9b; border: 0; border-right: 1px solid #2f2f2f; padding: 4px 6px; }

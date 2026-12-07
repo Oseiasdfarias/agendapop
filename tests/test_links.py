@@ -50,3 +50,30 @@ def test_active_until_has_minimum_length():
     assert e.active_until == t + timedelta(minutes=5)
     long = Event(uid="u", calendar="c", title="t", start=t, end=t + timedelta(hours=1), all_day=False)
     assert long.active_until == t + timedelta(hours=1)
+
+
+def test_webinar_platforms():
+    cases = {
+        "https://event.on24.com/wcc/r/5562909/CCF13DAC52812B08B2771682AC8E4B3E": "ON24",
+        "https://app.v2.gather.town/app/verzel-8b9/meeting/54daae1b": "Gather",
+        "https://www.youtube.com/live/abc123": "YouTube",
+        "https://youtube.com/watch?v=abc123": "YouTube",
+        "https://youtu.be/abc123": "YouTube",
+        "https://www.linkedin.com/events/7270000000000000000/": "LinkedIn Live",
+        "https://streamyard.com/watch/abc": "StreamYard",
+        "https://app.livestorm.co/empresa/evento": "Livestorm",
+        "https://events.zoom.us/ev/abc": "Zoom Events",
+        "https://attendee.gotowebinar.com/register/123": "GoTo Webinar",
+        "https://www.twitch.tv/awsonair": "Twitch",
+        "https://vimeo.com/event/123": "Vimeo",
+        "https://www.bigmarker.com/serie/evento": "BigMarker",
+        "https://www.airmeet.com/e/abc": "Airmeet",
+        "https://www.crowdcast.io/c/abc": "Crowdcast",
+        "https://app.hopin.com/events/abc": "Hopin",
+    }
+    for url, name in cases.items():
+        assert find_meeting_url(f"Link do Evento: {url} Obrigado") == (url, name), url
+
+
+def test_youtube_channel_page_is_not_a_meeting():
+    assert find_meeting_url("https://www.youtube.com/@canal") is None

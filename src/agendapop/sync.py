@@ -16,7 +16,7 @@ from .secrets import get_secret
 
 log = logging.getLogger(__name__)
 BEFORE = timedelta(hours=1)
-AFTER = timedelta(hours=36)
+AFTER = timedelta(days=7)  # avisos só precisam de horas; a semana alimenta a lista "Próximos"
 
 Fetcher = Callable[[Config, datetime, datetime], list[Event]]
 

@@ -20,7 +20,7 @@ def _print_upcoming() -> int:
         when = e.start.astimezone(local_tz()).strftime("%d/%m %H:%M")
         print(f"{when}  {e.title}  [{e.calendar}]" + (f"  {e.meeting_url}" if e.meeting_url else ""))
     if not events:
-        print("nenhum evento nas próximas 36 h")
+        print("nenhum evento nos próximos 7 dias")
     return 1 if svc.last_error and not events else 0
 
 

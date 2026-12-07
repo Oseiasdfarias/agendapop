@@ -126,6 +126,8 @@ class AgendaApp(QObject):
             self.settings = SettingsDialog(self.config)
             self.settings.saved.connect(self._on_saved)
             self.settings.btn_preview.clicked.connect(self.preview)
+            self.settings.sync_requested.connect(self.request_sync)
+            self.settings.set_events(self.events, self.sync_service.last_error)
             self.settings.finished.connect(lambda *_: setattr(self, "settings", None))
         self.settings.show()
         self.settings.raise_()
@@ -222,6 +224,8 @@ class AgendaApp(QObject):
         wait = RETRY_AFTER_ERROR if self.sync_service.last_error else timedelta(minutes=self.config.sync_min)
         self._next_sync = now_utc() + wait
         self._update_tray()
+        if self.settings is not None:
+            self.settings.set_events(events, self.sync_service.last_error)
         if self._announce:
             self._announce = False
             ok, title, detail = sync_summary(events, self.sync_service.last_error, now_utc())

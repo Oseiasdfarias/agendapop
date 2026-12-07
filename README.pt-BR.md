@@ -87,7 +87,7 @@ O **agendapop** é um app pequeno de desktop que resolve isso:
 | | |
 |---|---|
 | **Popup persistente** | Sem borda, sempre no topo, visível em todas as áreas de trabalho. Contagem ao vivo. Botões Entrar, Adiar *N* min e OK. |
-| **Links de reunião** | Google Meet, Zoom, Microsoft Teams, Webex, Jitsi, Whereby, GoTo, Discord e Slack. O link vem dos dados de conferência da API ou é achado no local ou na descrição do evento, mesmo em HTML. |
+| **Links de reunião e webinar** | Google Meet, Zoom, Microsoft Teams, Webex, Jitsi, Whereby, GoTo, Discord, Slack e as plataformas de eventos online: ON24, Gather, YouTube Live, LinkedIn Live, StreamYard, Livestorm, Zoom Events, GoTo Webinar, Twitch, Vimeo, BigMarker, Airmeet, Crowdcast e Hopin. O link vem dos dados de conferência da API ou é achado no local ou na descrição do evento, mesmo em HTML. |
 | **Duas fontes de agenda** | API da Google Agenda via OAuth (somente leitura, em tempo real) ou URL iCal secreta (sem configuração). Trata recorrências, exceções e fusos horários. |
 | **Agendamento robusto** | A cada 15 s, o app compara o relógio com os avisos que ainda faltam mostrar, então a suspensão nunca faz perder um aviso. Avisos vencidos do mesmo evento viram um só. O que já foi mostrado fica salvo e não se repete depois de reiniciar. |
 | **Offline** | A última sincronização fica em cache no disco. Se uma sincronização falha, o app tenta de novo em 1 minuto. |

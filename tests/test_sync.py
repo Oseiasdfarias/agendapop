@@ -24,7 +24,7 @@ def test_success_writes_cache_and_reloads(tmp_path):
     s = SyncService(Config(source="google"), tmp_path / "cache.json", fetchers={"google": fetch})
     assert s.sync(NOW) == [ev()]
     assert s.last_error is None
-    assert seen["window"] == (NOW - timedelta(hours=1), NOW + timedelta(hours=36))
+    assert seen["window"] == (NOW - timedelta(hours=1), NOW + timedelta(days=7))
     s2 = SyncService(Config(), tmp_path / "cache.json", fetchers={})
     (e,) = s2.cached()
     assert e == ev() and e.start.tzinfo is not None

@@ -24,10 +24,33 @@ def sync_summary(events, error: str | None, now: datetime) -> tuple[bool, str, s
         return False, "✗ Não foi possível sincronizar", error.split(": ", 1)[-1]
     upcoming = sorted((e for e in events if e.end > now and not e.declined), key=lambda e: e.start)
     if not upcoming:
-        return True, "✓ Agenda conectada", "Nenhum evento nas próximas 36 h"
+        return True, "✓ Agenda conectada", "Nenhum evento nos próximos 7 dias"
     from .timeutil import local_tz
 
     nxt = next((e for e in upcoming if e.start > now), upcoming[0])
     when = nxt.start.astimezone(local_tz()).strftime("%d/%m %H:%M")
     n = len(upcoming)
-    return True, "✓ Agenda conectada", f"{n} evento{'s' if n != 1 else ''} nas próximas 36 h · próximo: {when} {nxt.title}"
+    return True, "✓ Agenda conectada", f"{n} evento{'s' if n != 1 else ''} nos próximos 7 dias · próximo: {when} {nxt.title}"
+
+
+WEEKDAYS = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
+
+
+def upcoming_rows(events, now: datetime) -> list[tuple[str, str, str, str | None]]:
+    """Linhas da lista "Próximos": (quando, título, link/plataforma, url para abrir)."""
+    from .timeutil import local_tz
+
+    rows = []
+    for e in sorted(events, key=lambda e: e.start):
+        if e.end <= now or e.declined:
+            continue
+        start = e.start.astimezone(local_tz())
+        when = WEEKDAYS[start.weekday()] + start.strftime(" %d/%m ") + ("dia todo" if e.all_day else start.strftime("%H:%M"))
+        if e.meeting_url:
+            label, url = e.platform or "link", e.meeting_url
+        elif e.html_link:
+            label, url = "sem link (abre o evento)", e.html_link
+        else:
+            label, url = "sem link", None
+        rows.append((when, e.title, label, url))
+    return rows

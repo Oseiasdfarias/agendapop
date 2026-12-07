@@ -9,6 +9,7 @@ _TRAILING = ".,;:!?)]}>'\""
 
 PLATFORMS: list[tuple[str, re.Pattern[str]]] = [
     ("Google Meet", re.compile(r"^https?://meet\.google\.com/[a-z0-9-]+", re.I)),
+    ("Zoom Events", re.compile(r"^https?://events\.zoom\.us/", re.I)),
     ("Zoom", re.compile(r"^https?://([\w-]+\.)*zoom(gov)?\.us/(j|my|w|s|wc)/", re.I)),
     ("Microsoft Teams", re.compile(r"^https?://teams\.(microsoft|live)\.com/(l/meetup-join|meet)/", re.I)),
     ("Webex", re.compile(r"^https?://([\w-]+\.)*webex\.com/", re.I)),
@@ -17,6 +18,20 @@ PLATFORMS: list[tuple[str, re.Pattern[str]]] = [
     ("GoTo", re.compile(r"^https?://(meet\.goto\.com|(global|app)\.gotomeeting\.com)/", re.I)),
     ("Discord", re.compile(r"^https?://(www\.)?discord\.(gg|com/invite)/", re.I)),
     ("Slack", re.compile(r"^https?://app\.slack\.com/huddle/", re.I)),
+    # webinars e eventos online
+    ("ON24", re.compile(r"^https?://([\w-]+\.)*on24\.com/", re.I)),
+    ("Gather", re.compile(r"^https?://([\w-]+\.)*gather\.town/", re.I)),
+    ("YouTube", re.compile(r"^https?://((www|m)\.)?(youtube\.com/(live/|watch\?)|youtu\.be/)", re.I)),
+    ("LinkedIn Live", re.compile(r"^https?://(www\.)?linkedin\.com/(events/|video/live/)", re.I)),
+    ("StreamYard", re.compile(r"^https?://(www\.)?streamyard\.com/", re.I)),
+    ("Livestorm", re.compile(r"^https?://(app\.)?livestorm\.co/", re.I)),
+    ("GoTo Webinar", re.compile(r"^https?://([\w-]+\.)*gotowebinar\.com/", re.I)),
+    ("Twitch", re.compile(r"^https?://(www\.)?twitch\.tv/", re.I)),
+    ("Vimeo", re.compile(r"^https?://(www\.)?vimeo\.com/(event|live)", re.I)),
+    ("BigMarker", re.compile(r"^https?://(www\.)?bigmarker\.com/", re.I)),
+    ("Airmeet", re.compile(r"^https?://(www\.)?airmeet\.com/", re.I)),
+    ("Crowdcast", re.compile(r"^https?://(www\.)?crowdcast\.io/", re.I)),
+    ("Hopin", re.compile(r"^https?://(app\.)?hopin\.com/", re.I)),
 ]
 
 
