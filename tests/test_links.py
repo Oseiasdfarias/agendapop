@@ -40,3 +40,13 @@ def test_other_platforms():
 
 def test_generic_url_is_not_a_meeting():
     assert find_meeting_url("veja https://docs.google.com/document/d/1") is None
+
+
+def test_active_until_has_minimum_length():
+    from datetime import datetime, timedelta, timezone
+    from agendapop.models import Event
+    t = datetime(2026, 12, 8, tzinfo=timezone.utc)
+    e = Event(uid="u", calendar="c", title="t", start=t, end=t, all_day=False)
+    assert e.active_until == t + timedelta(minutes=5)
+    long = Event(uid="u", calendar="c", title="t", start=t, end=t + timedelta(hours=1), all_day=False)
+    assert long.active_until == t + timedelta(hours=1)

@@ -122,3 +122,18 @@ def test_offsets_update(sched):
     sched.offsets_min = [5]
     assert sched.due([ev()], T0 - m(6)) == []
     assert sched.due([ev()], T0 - m(5))[0].offset_min == 5
+
+
+def test_joined_event_gets_no_more_reminders(sched):
+    r = sched.due([ev()], T0 - m(10))[0]
+    sched.mark_shown(r)
+    sched.mark_done(r.event)
+    assert sched.due([ev()], T0 - m(1)) == []
+    assert sched.due([ev()], T0) == []
+
+
+def test_zero_length_event_still_gets_start_reminder(sched):
+    e = ev(end=T0)
+    sched.mark_shown(sched.due([e], T0 - m(1))[0])
+    (r,) = sched.due([e], T0)
+    assert r.offset_min == 0

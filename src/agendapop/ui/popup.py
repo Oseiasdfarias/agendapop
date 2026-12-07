@@ -115,7 +115,7 @@ class Popup(QWidget):
                 w.style().unpolish(w)
                 w.style().polish(w)
         self.countdown.setText(countdown_text(self.event_.start, now).upper())
-        if now >= self.event_.end:
+        if now >= self.event_.active_until:
             self._dismiss()
 
     def _join(self) -> None:

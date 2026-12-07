@@ -151,6 +151,7 @@ class AgendaApp(QObject):
         self.qapp.quit()
 
     def _join(self, event: Event) -> None:
+        self.scheduler.mark_done(event)
         url = event.meeting_url or event.html_link
         if url:
             self.open_url(url)

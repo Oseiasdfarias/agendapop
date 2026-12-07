@@ -67,7 +67,7 @@ class Scheduler:
     def due(self, events: list[Event], now: datetime) -> list[Reminder]:
         out = []
         for event in events:
-            if event.declined or now >= event.end:
+            if event.declined or now >= event.active_until:
                 continue
             offset = self._candidate(event, now)
             if offset is None:
@@ -90,6 +90,12 @@ class Scheduler:
         offset = reminder.offset_min if prev is None else min(prev, reminder.offset_min)
         self._shown[key] = {"offset": offset, "end": reminder.event.end.isoformat()}
         self._snoozed.pop(key, None)
+        self._save()
+
+    def mark_done(self, event: Event) -> None:
+        """Usuário entrou na reunião: nenhum aviso a mais para este evento."""
+        self._shown[event.key] = {"offset": -1, "end": event.end.isoformat()}
+        self._snoozed.pop(event.key, None)
         self._save()
 
     def snooze(self, event: Event, minutes: int, now: datetime) -> None:
